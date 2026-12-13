@@ -1,6 +1,4 @@
-import glob;f,=glob.glob('/input/*')
-o=open(f.replace('in','out'),'w')
-a=open(f).read().split()[1:]
+import glob;f,=glob.glob('/in*/*');o=open(f.replace('in','out'),'w');a=open(f).read().split()[1:]
 while a:
  R,C=map(int,a[:2]);W=C+1;g='#'.join(a[2:R+2])+'#'*W;a=a[R+2:];v={g.find('S'):0};q=[*v]
  for x in q:
