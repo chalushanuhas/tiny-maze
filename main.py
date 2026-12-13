@@ -1,14 +1,18 @@
 
-import re
+
 import heapq
+import itertools
 import math
+import os
+import re
+import sys
 import glob
-a, = glob.glob('/input/*')
-options = open(a.replace('in', 'out'), 'w')
-for dist in re.split('\d.*', open(a).read())[2:]:
+row, = glob.glob('/input/*')
+sys.stdout = open(row.replace('in','out'),'w')
+for dist in re.split('\d.*', open(row).read())[2:]:
     line = dist.find('\n', 1)
     source = dist.find("S")
-    dist+= " " * line
+    dist+= "-" * line
     best = {source: 0}
     heap = [(0, source)]
     while heap:
@@ -20,4 +24,4 @@ for dist in re.split('\d.*', open(a).read())[2:]:
             if dist[nxt] > "-" and nd < best.get(nxt, math.inf):
                 best[nxt] = nd
                 heapq.heappush(heap, (nd, nxt))
-    print(best.get(dist.find("E"), - 1), file = options)
+    print(best.get(dist.find("E"), - 1))
