@@ -7,11 +7,11 @@ import sys
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 for row in os.scandir('/input'):
-    sys.stdout = open(row.path.replace('in','out'),'w')
+    sys.stdout = open(row.path .replace('in','out'),'w')
     for rows in re.split('\d.*', open(row).read())[2:]:
         d = rows.find('\n', 1)
         start = rows.find('S')
-        rows += ','*d
+        rows +=','*d
         dist = [-(row>',') for row in rows]
         dist[start] = 0
         queue = deque([start])
