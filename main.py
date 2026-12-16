@@ -1,11 +1,13 @@
 
+import heapq
+import itertools
 import math
 import os
 import re
 import sys
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
-for row in os.scandir('/input'):
+for row in os.scandir('/input') :
     sys.stdout = open(row.path.replace('in','out'),'w')
     for start in re.split('\d.*', open(row).read())[2:]:
         dist = [-(row>',') for row in start +',' *100]
