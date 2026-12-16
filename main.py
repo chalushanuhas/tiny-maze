@@ -9,7 +9,7 @@ from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 for row in os.scandir('/input') :
     sys.stdout = open(row.path.replace('in','out'),'w')
-    for start in re.split('\d.*', open(row).read())[2:]:
+    for start in re.split('\d.*', open(row).read() )[2:]:
         dist = [-(row>',') for row in start +',' *100]
         queue = deque([start.find('E')])
         while queue:
@@ -18,4 +18,4 @@ for row in os.scandir('/input') :
                 if dist[nxt] == -1:
                     dist[nxt] = dist[node] + 1
                     queue.append(nxt)
-        print(dist[start.find('S')] + 1 or -1)
+        print(dist[start.find('S')] + 1 or - 1)
